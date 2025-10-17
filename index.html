@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device‑width, initial-scale=1.0" />
+  <title>Ledger.io / Start – Getting Started Guide</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+    header {
+      background-color: #1a1f36;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    header p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-top: -30px;
+      position: relative;
+      z-index: 1;
+    }
+    section {
+      margin-bottom: 40px;
+    }
+    section h2 {
+      color: #1a1f36;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #e2e6ef;
+      padding-bottom: 8px;
+    }
+    section p {
+      margin-bottom: 15px;
+    }
+    .note {
+      background-color: #e7f3fe;
+      border-left: 4px solid #2196F3;
+      padding: 15px;
+      margin: 20px 0;
+    }
+    footer {
+      background-color: #1a1f36;
+      color: #ccc;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+    a {
+      color: #1a73e8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ledger.io – Get Started</h1>
+    <p>Your guide to setting up, onboarding, and leveraging Ledger.io</p>
+  </header>
+
+  <div class="container">
+    <section id="introduction">
+      <h2>Introduction</h2>
+      <p>Welcome to Ledger.io! This “Start” guide is designed to walk you through everything you need to know to get up and running quickly. Whether you're a developer, system architect, or product manager, this guide will help you understand Ledger.io’s fundamentals, set up your environment, and begin integrating ledger capabilities into your applications.</p>
+      <p>In the following sections, you'll find step‑by‑step instructions, best practices, and helpful tips to ensure your journey with Ledger.io is smooth and successful.</p>
+    </section>
+
+    <section id="what-is-ledgerio">
+      <h2>What Is Ledger.io?</h2>
+      <p>Ledger.io is a modern, reliable, and scalable ledger infrastructure platform, designed to provide a secure, auditable, distributed ledger for financial applications, fintech integrations, and audit systems. At its core, Ledger.io helps you maintain a trustable record of transactions, account balances, and state changes, all with atomic consistency, multi‑version support, and strong durability guarantees.</p>
+      <p>Key features include:</p>
+      <ul>
+        <li>Double-entry transaction model</li>
+        <li>Immutable audit trail</li>
+        <li>Multi‑tenant support</li>
+        <li>High throughput, low latency</li>
+        <li>Rich query and reporting APIs</li>
+        <li>Secure access controls and roles</li>
+      </ul>
+      <p>By using Ledger.io, developers offload complex ledger logic (accounting correctness, concurrency, reconciliation) to a robust underlying system, so you can focus on your domain logic and core product goals.</p>
+    </section>
+
+    <section id="prerequisites">
+      <h2>Prerequisites</h2>
+      <p>Before diving in, ensure you have the following:</p>
+      <ul>
+        <li>A development environment: you should be familiar with your preferred programming language, such as JavaScript/TypeScript, Python, Java, or Go.</li>
+        <li>Access credentials for Ledger.io: an API key, project identifier, and endpoint URLs (sandbox/test and production).</li>
+        <li>A REST or gRPC client library or HTTP client.</li>
+        <li>Basic understanding of accounting principles (debits, credits, balances) and transaction modeling.</li>
+        <li>Postman or a similar API testing tool (optional but recommended for exploring endpoints).</li>
+      </ul>
+    </section>
+
+    <section id="architecture-overview">
+      <h2>Architecture Overview</h2>
+      <p>The architecture of Ledger.io is designed with modularity, scalability, and fault tolerance in mind. Below is a simplified view:</p>
+      <ul>
+        <li><strong>Client SDK / API Layer:</strong> Exposes a client library (or HTTP/gRPC API) to your application. You send transaction requests, queries, and reconciliation requests through this layer.</li>
+        <li><strong>Transaction Engine:</strong> Receives, validates, and processes transaction requests. Ensures atomicity, double-entry constraints, and ledger rules.</li>
+        <li><strong>Storage & Persistence:</strong> The ledger state (accounts, journal entries, state snapshots) is stored in a durable database (e.g. a distributed relational or ledger-optimized store).</li>
+        <li><strong>Audit & History Module:</strong> Maintains versioned history, snapshots, and append‑only logs that support full traceability.</li>
+        <li><strong>Query & Analytics Layer:</strong> Allows you to run balance queries, transaction history queries, reconciliation, and reporting.</li>
+        <li><strong>Security & Governance:</strong> Access control, role-based permissions, API throttling, and monitoring.</li>
+      </ul>
+      <p>All components are elastic: you can horizontally scale throughput and query layers independently, and it is designed for high availability. The ledger’s consistency guarantees ensure that even under concurrency the double-entry invariants hold.</p>
+    </section>
+
+    <section id="first-steps-setup">
+      <h2>First Steps: Setup & Initialization</h2>
+      <p>Let's walk through setting up a new Ledger.io project, initializing your account space, and making your first transaction.</p>
+
+      <h3>1. Obtain Your API Credentials</h3>
+      <p>From the Ledger.io dashboard, create a new project. You’ll receive:</p>
+      <ul>
+        <li>An <code>api_key</code></li>
+        <li>A <code>project_id</code></li>
+        <li>Endpoint base URLs (sandbox/test and production)</li>
+      </ul>
+      <p>Keep these credentials secure; they grant access to your ledger data.</p>
+
+      <h3>2. Install the Client SDK</h3>
+      <p>Ledger.io supports a number of SDKs and client libraries. For example, in Node.js:</p>
+      <pre><code>npm install ledgerio-client</code></pre>
+      <p>Or in Python:</p>
+      <pre><code>pip install ledgerio-client</code></pre>
+      <p>Import and configure your client with your credentials:</p>
+      <pre><code>
+const LedgerIO = require('ledgerio-client');
+const ledger = new LedgerIO({
+  apiKey: 'YOUR_API_KEY',
+  projectId: 'YOUR_PROJECT_ID',
+  baseUrl: 'https://api.sandbox.ledger.io'
+});
+      </code></pre>
+
+      <h3>3. Create Base Accounts</h3>
+      <p>In double-entry accounting, you typically start by defining your root accounts (e.g. assets, liabilities, revenue, expenses). Use the Ledger.io API to create them:</p>
+      <pre><code>
+await ledger.createAccount({
+  name: 'Cash',
+  code: '1000',
+  type: 'asset'
+});
+await ledger.createAccount({
+  name: 'Revenue',
+  code: '4000',
+  type: 'revenue'
+});
+      </code></pre>
+      <p>These accounts become the foundational ledgers you’ll transact between.</p>
+
+      <h3>4. Post Your First Transaction</h3>
+      <p>Once accounts are created, you can post a transaction. The API ensures amounts are balanced (debits = credits). Example:</p>
+      <pre><code>
+await ledger.createTransaction({
+  description: 'Sale of product X',
+  entries: [
+    { account: 'Cash', amount: 100.00, direction: 'debit' },
+    { account: 'Revenue', amount: 100.00, direction: 'credit' }
+  ]
+});
+      </code></pre>
+      <p>Ledger.io will enforce the double-entry rule, record the transaction, and update balances accordingly.</p>
+
+      <div class="note">
+        <strong>Note:</strong> Ledger.io supports batching of transactions, rollback, idempotency tokens, and concurrency-safe operations. Always use idempotency when repeating transaction calls to avoid duplicates.
+      </div>
+
+      <h3>5. Query Balances & History</h3>
+      <p>After transactions are posted, you can retrieve account balances or transaction history:</p>
+      <pre><code>
+const balance = await ledger.getBalance({ account: 'Cash' });
+console.log(balance); // e.g. { available: 100.00, upcoming: 0, locked: 0 }
+
+const history = await ledger.getTransactions({
+  account: 'Revenue',
+  from: '2025-01-01',
+  to: '2025-12-31'
+});
+console.log(history);
+      </code></pre>
+      <p>These API calls let you build dashboards, reporting, or reconciliation tools on top of ledger data.</p>
+    </section>
+
+    <section id="best-practices">
+      <h2>Best Practices & Design Guidelines</h2>
+      <p>When designing your integration with Ledger.io, keep in mind the following best practices:</p>
+      <ul>
+        <li><strong>Use Idempotency:</strong> Ensure your transaction calls include idempotency keys so retries do not cause duplicate entries.</li>
+        <li><strong>Batch When Possible:</strong> Group multiple operations in a single API call to reduce latency overhead.</li>
+        <li><strong>Limit Account Granularity:</strong> Don’t over‑fragment your account structure prematurely — only add subaccounts when needed.</li>
+        <li><strong>Use Clear Transaction Descriptions:</strong> Use structured metadata (tags, references) to make reconciliation easier.</li>
+        <li><strong>Validate in Client First:</strong> Do local checks (balance non-negative, amounts > 0) before sending to the server to catch errors early.</li>
+        <li><strong>Paginated Queries:</strong> Use paging when querying transaction histories to avoid huge responses.</li>
+        <li><strong>Snapshot & Caching:</strong> Cache balances and snapshots locally for performance, but periodically reconcile with the ledger to ensure consistency.</li>
+        <li><strong>Permission Controls:</strong> Use fine‑grained roles that restrict who can post, reverse, or view certain accounts or transactions.</li>
+      </ul>
+    </section>
+
+    <section id="error-handling-and-reconciliation">
+      <h2>Error Handling & Reconciliation</h2>
+      <p>No system is perfect — network failures, client bugs, or retries can cause issues. Ledger.io provides tools to help you detect and recover:</p>
+      <h3>Idempotency & Retry Logic</h3>
+      <p>Always include a unique idempotency token per logical transaction. If your client request fails, retry with the same token, and the server will ensure only one effective transaction is recorded.</p>
+
+      <h3>Reconciliation API</h3>
+      <p>Ledger.io offers a reconciliation endpoint: you can upload your external system’s transaction log and see drift or mismatches between your systems and the ledger. This helps you detect lost, duplicated, or out-of-order entries.</p>
+
+      <h3>Transaction Rollbacks & Reversals</  h3>
+      <p>In cases of mistakes, you can use a reversal API to reverse a prior transaction. The reversal is linked to the original and does not break the audit trail. Reversals are double-entry as well: you debit what was credited, and credit what was debited.</p>
+
+      <h3>Audit Trail Monitoring</h3>
+      <p>Because Ledger.io maintains an append-only history and versioning, you can always trace who did what, when, and why. Use the audit logs for internal compliance, user investigations, or external audits.</p>
+    </section>
+
+    <section id="scaling-and-performance">
+      <h2>Scaling, Performance & Security</h2>
+      <p>As your usage grows, you’ll need to consider throughput, latency, partitioning, and security. Here’s how:</p>
+      <h3>Horizontal Scaling</h3>
+      <p>The ledger engine and query layers are designed to scale horizontally. Add more instances behind load balancers to handle more requests. Use partitioning strategies (e.g. by account range or project segments) if needed.</p>
+
+      <h3>Sharding & Partitioning</h3>
+      <p>For very large deployments, partition the ledger data by logical domains (e.g. region, client segment) to reduce contention. Use “hot account” detection to isolate frequently updated accounts.</p>
+
+      <h3>Caching & Tiered Storage</h3>
+      <p>Cache frequently accessed balances or snapshots in memory or in a fast key-value store (like Redis). Use cold storage (archival) for old transaction history.</p>
+
+      <h3>Rate Limiting & Throttling</h3>
+      <p>API rate limits help protect against abuse and spikes. Use exponential backoff on client side when encountering “429 Too Many Requests” responses.</p>
+
+      <h3>Security & Encryption</h3>
+      <ul>
+        <li>Always use TLS (HTTPS) for communication.</li>
+        <li>Encrypt sensitive fields at rest (e.g. user metadata, notes).</li>
+        <li>Use short‑lived tokens and rotate keys periodically.</li>
+        <li>Audit API access (who called what and when) and set alerts for anomalous patterns.</li>
+      </ul>
+    </section>
+
+    <section id="advanced-topics">
+      <h2>Advanced Topics & Extensions</h2>
+      <p>Once you are comfortable with the basics, you may explore advanced features:</p>
+      <h3>Custom Metadata & Tagging</h3>
+      <p>Attach structured metadata (e.g. “order_id”, “customer_id”, tags) to transactions or accounts to facilitate filtering and reconciliation in your domain logic.</p>
+
+      <h3>Recurring & Scheduled Transactions</h3>
+      <p>Implement recurring transaction patterns (e.g. payroll, subscriptions) using your scheduler and Ledger.io APIs. Use idempotency keys to avoid duplicates.</p>
+
+      <h3>Multi‑currency Support</h3>
+      <p>If you support multiple currencies, you can configure ledger accounts per currency or use conversion accounts. Ensure conversions and rounding rules are auditable.</p>
+
+      <h3>Batch Imports & Bulk Loads</h3>
+      <p>For legacy data, you can import past transactions in bulk via import endpoints, mapping to your existing journals. Ledger.io will validate, deduplicate, and insert them.</p>
+
+      <h3>Webhooks & Event Notifications</h3>
+      <p>Subscribe to events (e.g. transaction posted, reversal, account balance change) via webhooks. This helps you keep downstream systems in sync in real time.</p>
+
+      <h3>Reporting & Analytics</h3>
+      <p>Extract transaction and balance data into your analytics stack or BI tool. Use snapshot exports or incremental streaming to keep your analytics pipelines up to date.</p>
+    </section>
+
+    <section id="getting-help-and-resources">
+      <h2>Getting Help & Further Resources</h2>
+      <p>If you run into issues or want to deepen your understanding, here are some resources:</p>
+      <ul>
+        <li><a href="#">Ledger.io API Reference Documentation</a></li>
+        <li><a href="#">Client SDK Guides (Node.js / Python / Java / Go)</a></li>
+        <li><a href="#">Community Forum & Discussions</a></li>
+        <li><a href="#">GitHub Repositories & Sample Projects</a></li>
+        <li><a href="#">Blog (technical articles, best practices)</a></li>
+        <li><a href="#">Support Contact / Helpdesk</a></li>
+      </ul>
+      <p>Also consider joining our developer community, asking questions, and contributing sample integrations or open‑source tools.</p>
+    </section>
+
+    <section id="summary">
+      <h2>Summary & Next Steps</h2>
+      <p>In this guide, you’ve learned:</p>
+      <ul>
+        <li>What Ledger.io is and why you’d use it</li>
+        <li>The architecture and core components</li>
+        <li>How to set up credentials, client SDK, and post your first transaction</li>
+        <li>Best practices, error handling, and scaling strategies</li>
+        <li>Advanced topics and how to extend your integration</li>
+        <li>Where to find help and further resources</li>
+      </ul>
+      <p>Your next steps:</p>
+      <ol>
+        <li>Start a small test project or sandbox integration.</li>
+        <li>Define your account structure and metadata conventions.</li>
+        <li>Write code to post transactions, query balances, and reconcile.</li>
+        <li>Monitor, test for edge cases, and scale your integration iteratively.</li>
+      </ol>
+      <p>Enjoy building with Ledger.io — and if you have questions, reach out to our support or developer community. Happy coding!</p>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2025 Ledger.io. All rights reserved. <br />
+    <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+  </footer>
+</body>
+</html>
